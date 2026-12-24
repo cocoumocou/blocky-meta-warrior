@@ -1,0 +1,24 @@
+{
+  "name": "Blocky Meta Warrior",
+  "short_name": "Blocky Warrior",
+  "description": "Shift between Present & Future, defeat evolving monsters, unlock weapons & skins, and build your 2.5D Personal Space!",
+  "start_url": "./index.html",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#090d1a",
+  "theme_color": "#090d1a",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
