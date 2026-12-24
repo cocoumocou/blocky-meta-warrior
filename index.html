@@ -10,7 +10,6 @@
 <meta name="theme-color" content="#090d1a" />
 <meta name="description" content="Shift between Present & Future, fight evolving monsters, unlock weapons & perk skins, and build your 2.5D Personal Space!" />
 
-<!-- Open Graph / WhatsApp / Facebook / X Preview (No external platform branding) -->
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Blocky Meta Warrior — Play Free Now" />
 <meta property="og:description" content="Shift Time, blast evolving monsters, unlock perk skins, and defend your 2.5D Personal Space!" />
@@ -34,76 +33,103 @@
   }
   canvas { display: block; width: 100vw; height: 100dvh; }
 
+  /* CLEAN SINGLE-ROW TOPBAR */
   .topbar {
     position: fixed;
-    top: max(8px, env(safe-area-inset-top));
-    left: max(8px, env(safe-area-inset-left));
-    right: max(8px, env(safe-area-inset-right));
+    top: max(10px, env(safe-area-inset-top));
+    left: max(10px, env(safe-area-inset-left));
+    right: max(10px, env(safe-area-inset-right));
     display: flex; justify-content: space-between; align-items: center;
-    gap: 5px; z-index: 20; pointer-events: none; flex-wrap: wrap;
+    gap: 6px; z-index: 25; pointer-events: none;
   }
   .pill {
     pointer-events: auto;
-    background: rgba(15, 23, 42, 0.88);
+    background: rgba(15, 23, 42, 0.9);
     border: 1px solid rgba(255,255,255,0.16);
     backdrop-filter: blur(8px);
-    padding: 5px 9px; border-radius: 999px;
+    padding: 6px 10px; border-radius: 999px;
     font-size: 11px; font-weight: 800;
-    display: flex; align-items: center; gap: 7px;
+    display: flex; align-items: center; gap: 6px;
+    white-space: nowrap;
   }
-  .top-actions { display: flex; gap: 4px; pointer-events: auto; flex-wrap: wrap; }
+  .top-actions { display: flex; gap: 5px; pointer-events: auto; flex-shrink: 0; }
   .icon-btn {
-    background: rgba(15, 23, 42, 0.88);
+    background: rgba(15, 23, 42, 0.9);
     border: 1px solid rgba(255,255,255,0.18);
     color: #fff; border-radius: 10px;
-    padding: 5px 8px; font-size: 12px; font-weight: 800; cursor: pointer;
+    width: 34px; height: 34px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; font-weight: 800; cursor: pointer;
   }
   .icon-btn:active { transform: scale(0.92); }
   .era-present { color: #fbbf24; }
   .era-future { color: #22d3ee; }
   .gate-ok { color: #4ade80; }
 
+  /* COMPACT MORE DRAWER */
+  .more-drawer {
+    position: fixed;
+    top: calc(max(10px, env(safe-area-inset-top)) + 42px);
+    right: max(10px, env(safe-area-inset-right));
+    background: rgba(15, 23, 42, 0.96);
+    border: 1px solid rgba(255,255,255,0.18);
+    backdrop-filter: blur(10px);
+    border-radius: 14px; padding: 8px;
+    display: none; grid-template-columns: repeat(3, 1fr); gap: 6px;
+    z-index: 30; width: 210px;
+  }
+  .more-drawer.open { display: grid; }
+  .drawer-btn {
+    background: #1e293b; border: 1px solid rgba(255,255,255,0.14);
+    color: #f8fafc; border-radius: 10px; padding: 8px 4px;
+    font-size: 10px; font-weight: 800; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+  }
+  .drawer-btn span { font-size: 16px; }
+
   .trial-banner {
     position: fixed;
-    top: calc(max(8px, env(safe-area-inset-top)) + 42px);
+    top: calc(max(10px, env(safe-area-inset-top)) + 44px);
     left: 50%; transform: translateX(-50%);
     background: rgba(192, 38, 211, 0.92);
     border: 1px solid #f0abfc;
     padding: 5px 12px; border-radius: 999px;
     font-size: 11px; font-weight: 900; z-index: 24;
-    pointer-events: none; display: none;
+    pointer-events: none; display: none; white-space: nowrap;
   }
 
   .toast {
     position: fixed;
-    top: calc(max(8px, env(safe-area-inset-top)) + 72px);
+    top: calc(max(10px, env(safe-area-inset-top)) + 76px);
     left: 50%; transform: translateX(-50%);
     background: rgba(15, 23, 42, 0.95);
     border: 1px solid rgba(56, 189, 248, 0.65);
     padding: 8px 14px; border-radius: 12px;
     font-size: 12px; font-weight: 700; text-align: center;
-    max-width: 92vw; z-index: 26; pointer-events: none;
+    max-width: 90vw; z-index: 26; pointer-events: none;
     transition: opacity .25s ease;
   }
   .toast.hidden { opacity: 0; }
 
+  /* POWERBAR CLEANLY BELOW TOPBAR */
   .powerbar {
     position: fixed;
-    top: calc(max(8px, env(safe-area-inset-top)) + 48px);
-    right: max(10px, env(safe-area-inset-right));
-    display: none; flex-direction: column; gap: 6px; z-index: 20;
+    top: calc(max(10px, env(safe-area-inset-top)) + 44px);
+    left: max(10px, env(safe-area-inset-left));
+    display: none; flex-direction: row; gap: 6px; z-index: 20;
   }
   .pwr-btn {
     background: rgba(15, 23, 42, 0.88);
     border: 1px solid rgba(251, 191, 36, 0.55);
     color: #fde68a; border-radius: 12px;
-    padding: 6px 8px; font-size: 11px; font-weight: 800; cursor: pointer;
+    padding: 6px 10px; font-size: 11px; font-weight: 800; cursor: pointer;
   }
   .pwr-btn.active { background: rgba(6, 182, 212, 0.38); border-color: #22d3ee; color: #fff; }
 
+  /* BOTTOM CONTROLS */
   .controls {
     position: fixed;
-    bottom: max(14px, env(safe-area-inset-bottom));
+    bottom: max(16px, env(safe-area-inset-bottom));
     left: max(14px, env(safe-area-inset-left));
     right: max(14px, env(safe-area-inset-right));
     display: flex; justify-content: space-between; align-items: flex-end;
@@ -114,7 +140,7 @@
   .btn-touch {
     width: 72px; height: 72px; border-radius: 20px;
     border: 1px solid rgba(255,255,255,0.24);
-    background: rgba(15, 23, 42, 0.82);
+    background: rgba(15, 23, 42, 0.84);
     color: #fff; font-weight: 900; font-size: 12px;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     cursor: pointer;
@@ -198,13 +224,17 @@
     <button class="icon-btn" id="btnPause" title="Pause">⏸️</button>
     <button class="icon-btn" id="btnShopTop" title="Workshop">🛠️</button>
     <button class="icon-btn" id="btnSpace" title="Personal Space">🏰</button>
-    <button class="icon-btn" id="btnMap" title="World Map">🗺️</button>
-    <button class="icon-btn" id="btnGoals" title="Achievements">🏆</button>
-    <button class="icon-btn" id="btnRank" title="Dashboard">📊</button>
-    <button class="icon-btn" id="btnNova" title="NOVA Helper">🤖</button>
-    <button class="icon-btn" id="btnSettings" title="Settings">⚙️</button>
-    <button class="icon-btn" id="btnFS" title="Fullscreen">⛶</button>
+    <button class="icon-btn" id="btnMore" title="More">☰</button>
   </div>
+</div>
+
+<div class="more-drawer" id="moreDrawer">
+  <button class="drawer-btn" id="btnMap"><span>🗺️</span>Map</button>
+  <button class="drawer-btn" id="btnGoals"><span>🏆</span>Goals</button>
+  <button class="drawer-btn" id="btnRank"><span>📊</span>Rank</button>
+  <button class="drawer-btn" id="btnNova"><span>🤖</span>NOVA</button>
+  <button class="drawer-btn" id="btnSettings"><span>⚙️</span>Settings</button>
+  <button class="drawer-btn" id="btnFS"><span>⛶</span>Full</button>
 </div>
 
 <div id="trialBanner" class="trial-banner">⚡ TRIAL: 20s</div>
@@ -405,9 +435,6 @@
         <button class="btn" data-vfx="off">Off</button>
       </div>
     </div>
-    <div class="box" style="font-size:11px;color:#cbd5e1;">
-      📱 <b>iPhone Full Screen Tip:</b> Open in Safari → tap <b>Share</b> → <b>Add to Home Screen</b> for 100% edge-to-edge full screen!
-    </div>
     <button class="btn primary" onclick="resumeFromModal()">Save &amp; Close</button>
   </div>
 </div>
@@ -441,7 +468,6 @@
 const canvas = document.getElementById('game');
 const ctx = canvas.getContext('2d');
 
-// Safe Storage (never crashes in restricted webviews / private mode)
 let memStore = {};
 function loadSave() {
   try {
@@ -516,7 +542,7 @@ let lastMoveTime = performance.now();
 let keys = {}, joy = { active: false, id: null, ox: 0, oy: 0, dx: 0, dy: 0 };
 
 const player = { x: 80, y: 200, w: 32, h: 32, vx: 0, vy: 0, grounded: false, jumps: 0 };
-let platforms = [], shards = [], enemies = [], lasers = [], particles = [], pickups = [];
+let platforms = [], shards = [], enemies = [], lasers = [], particles = [], stars = [];
 let gate = { x: 0, y: 0, w: 46, h: 78 };
 
 // Audio
@@ -561,21 +587,44 @@ function showToast(m) {
 function resize() {
   canvas.width = window.innerWidth;
   canvas.height = window.innerHeight;
+  stars = Array.from({ length: 34 }, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * (canvas.height - 140),
+    s: Math.random() * 2 + 1
+  }));
   buildLayout();
 }
 window.addEventListener('resize', resize);
 
+// RESPONSIVE ARENA LAYOUT (Portrait & Landscape, zero gate overlap)
 function buildLayout() {
-  const gY = canvas.height - 122, w = canvas.width;
-  const off = (wave % 2 === 0) ? 30 : 0;
+  const gY = canvas.height - 120;
+  const w = canvas.width;
+  const topSafe = 115;
+  const playH = Math.max(240, gY - topSafe);
+  const step = Math.min(108, Math.max(72, playH / 4.2));
+  const off = (wave % 2 === 0) ? 18 : 0;
+
   platforms = [
-    { x: 0, y: gY, w: w, h: 122, era: 'both' },
-    { x: w * 0.08 + off * 0.3, y: gY - 78,  w: Math.max(115, w * 0.26), h: 18, era: 'present' },
-    { x: w * 0.38 - off * 0.2, y: gY - 138, w: Math.max(120, w * 0.28), h: 18, era: 'future' },
-    { x: w * 0.66 - off * 0.2, y: gY - 84,  w: Math.max(115, w * 0.26), h: 18, era: 'present' },
-    { x: w * 0.24,             y: gY - 196, w: Math.max(115, w * 0.28), h: 18, era: 'future' }
+    { x: 0, y: gY, w: w, h: 120, era: 'both' },
+    // Tier 1 (Present)
+    { x: w * 0.06,           y: gY - step * 1.0, w: Math.max(108, w * 0.30), h: 18, era: 'present' },
+    { x: w * 0.56 - off,     y: gY - step * 1.25, w: Math.max(108, w * 0.28), h: 18, era: 'present' },
+    // Tier 2 (Future)
+    { x: w * 0.30 + off * .4, y: gY - step * 2.0, w: Math.max(115, w * 0.34), h: 18, era: 'future' },
+    // Tier 3 (Present + Future high shelves filling upper screen nicely)
+    { x: w * 0.08,           y: gY - step * 2.85, w: Math.max(104, w * 0.28), h: 18, era: 'present' },
+    { x: w * 0.58,           y: gY - step * 2.85, w: Math.max(104, w * 0.28), h: 18, era: 'future' }
   ];
-  gate = { x: (wave % 2 === 1) ? w - 68 : 22, y: gY - 78, w: 44, h: 78 };
+
+  // Time Gate safely positioned on the ground away from Tier 1 platforms
+  const gateOnRight = (wave % 2 === 1);
+  gate = {
+    x: gateOnRight ? w - 58 : 14,
+    y: gY - 76,
+    w: 42,
+    h: 76
+  };
 }
 
 function updateHud() {
@@ -605,6 +654,7 @@ function updateHud() {
 
 function closeModals() {
   document.querySelectorAll('.overlay').forEach(el => el.classList.add('hidden'));
+  document.getElementById('moreDrawer').classList.remove('open');
 }
 function openOverlayModal(id) {
   if (mode === 'combat') prevMode = 'combat';
@@ -636,8 +686,8 @@ function startRun(fromWave = 1) {
   era = 'present';
   shardsGot = 0; shardsGoal = 4 + Math.min(8, Math.floor(wave / 2));
   gateOpen = false; invuln = 1.2;
-  enemies = []; shards = []; lasers = []; particles = []; pickups = [];
-  player.x = 60; player.y = canvas.height - 200; player.vx = 0; player.vy = 0;
+  enemies = []; shards = []; lasers = []; particles = [];
+  player.x = 60; player.y = canvas.height - 190; player.vx = 0; player.vy = 0;
   buildLayout();
   spawnShard(); spawnShard();
   document.getElementById('powerbar').style.display = 'flex';
@@ -647,16 +697,24 @@ function startRun(fromWave = 1) {
 
 function spawnShard() {
   if (shards.length >= 4 || gateOpen) return;
-  const gY = canvas.height - 122;
-  shards.push({ x: 55 + Math.random() * Math.max(100, canvas.width - 110), y: gY - 45 - Math.random() * 165, r: 10 });
+  const gY = canvas.height - 120;
+  const span = Math.min(340, gY - 150);
+  shards.push({
+    x: 45 + Math.random() * Math.max(100, canvas.width - 90),
+    y: gY - 40 - Math.random() * span,
+    r: 10
+  });
 }
 
 function spawnEnemy() {
   const cfg = DIFFS[difficulty];
   const spd = cfg.speed + (wave - 1) * 10;
-  const gY = canvas.height - 122;
-  // Cover ground, mid, and 3rd-row top shelf!
-  const lanes = [gY - 34, gY - 112, gY - 230];
+  const gY = canvas.height - 120;
+  const topSafe = 115;
+  const playH = Math.max(240, gY - topSafe);
+  const step = Math.min(108, Math.max(72, playH / 4.2));
+  const lanes = [gY - 36, gY - step * 1.25 - 24, gY - step * 2.85 - 24];
+
   let kind = 'horiz';
   if (wave >= 41) {
     const r = Math.random();
@@ -682,8 +740,8 @@ function spawnEnemy() {
   let vy = 0;
 
   if (kind === 'vert' || kind === 'vblink') {
-    ex = 70 + Math.random() * Math.max(100, canvas.width - 140);
-    ey = 75;
+    ex = 60 + Math.random() * Math.max(100, canvas.width - 120);
+    ey = topSafe;
     vx = 0;
     vy = easyBlinker ? spd * 0.65 : spd * 0.85;
   } else if (kind === 'hblink') {
@@ -710,7 +768,7 @@ function jump() {
   if (mode !== 'combat') return;
   const maxJumps = (state.skin === 'aero') ? 3 : 2;
   if (player.grounded || player.jumps < maxJumps) {
-    player.vy = jmpTimer > 0 ? -790 : -680;
+    player.vy = jmpTimer > 0 ? -820 : -700;
     player.grounded = false;
     player.jumps++;
     playTone(420 + player.jumps * 90, 0.08, 'sine');
@@ -943,6 +1001,11 @@ document.querySelectorAll('#shareModal [data-plat]').forEach(btn => {
 });
 
 // UI BINDINGS
+document.getElementById('btnMore').onclick = e => {
+  e.stopPropagation();
+  document.getElementById('moreDrawer').classList.toggle('open');
+};
+
 document.querySelectorAll('#diffGroup button').forEach(b => {
   b.onclick = () => {
     document.querySelectorAll('#diffGroup button').forEach(x => x.classList.remove('active'));
@@ -1001,10 +1064,11 @@ document.getElementById('btnJumpBoost').onclick = () => {
 };
 
 document.getElementById('btnFS').onclick = () => {
+  document.getElementById('moreDrawer').classList.remove('open');
   const docEl = document.documentElement;
   if (!document.fullscreenElement && docEl.requestFullscreen) docEl.requestFullscreen().catch(() => {});
   else if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
-  else showToast('iPhone: Share → Add to Home Screen for Full Screen');
+  else showToast('Full Screen active via Home Screen icon!');
 };
 
 document.getElementById('btnMap').onclick = () => {
@@ -1082,6 +1146,7 @@ window.addEventListener('keydown', e => {
 });
 window.addEventListener('keyup', e => keys[e.code] = false);
 canvas.addEventListener('pointerdown', e => {
+  document.getElementById('moreDrawer').classList.remove('open');
   if (mode !== 'combat' || e.clientX > canvas.width * 0.55) return;
   initAudio();
   joy = { active: true, id: e.pointerId, ox: e.clientX, oy: e.clientY, dx: 0, dy: 0 };
@@ -1093,7 +1158,6 @@ canvas.addEventListener('pointermove', e => {
 });
 canvas.addEventListener('pointerup', e => { if (e.pointerId === joy.id) joy.active = false; });
 
-// 2.5D BEVELED HELPER
 function drawBlock25D(x, y, w, h, frontCol, topCol, sideCol, d = 6) {
   ctx.fillStyle = topCol;
   ctx.beginPath();
@@ -1107,7 +1171,6 @@ function drawBlock25D(x, y, w, h, frontCol, topCol, sideCol, d = 6) {
   ctx.fillRect(x, y, w, h);
 }
 
-// MAIN LOOP
 let last = performance.now();
 function loop(now) {
   const dt = Math.min(0.033, (now - last) / 1000);
@@ -1168,7 +1231,7 @@ function loop(now) {
         en.vx += (dx / dist * spd - en.vx) * 2.2 * dt;
         en.vy += (dy / dist * spd - en.vy) * 2.2 * dt;
       } else if (en.kind === 'vert' || en.kind === 'vblink') {
-        if (en.y < 65 || en.y > canvas.height - 160) en.vy *= -1;
+        if (en.y < 105 || en.y > canvas.height - 160) en.vy *= -1;
       }
       if (en.kind === 'hblink' || en.kind === 'vblink') {
         en.blinkT -= dt;
@@ -1254,9 +1317,12 @@ function loop(now) {
     particles = particles.filter(p => { p.x += p.vx * dt; p.y += p.vy * dt; return (p.life -= dt) > 0; });
   }
 
-  // RENDER 2.5D
+  // RENDER 2.5D + SUBTLE SKY STARS
   ctx.fillStyle = era === 'present' ? wTheme.bgP : wTheme.bgF;
   ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  ctx.fillStyle = era === 'present' ? 'rgba(251,191,36,0.18)' : 'rgba(34,211,238,0.22)';
+  for (const st of stars) ctx.fillRect(st.x, st.y, st.s, st.s);
 
   for (const p of platforms) {
     const active = p.era === 'both' || p.era === era;
@@ -1289,7 +1355,7 @@ function loop(now) {
   ctx.strokeStyle = '#22d3ee'; ctx.lineWidth = 4;
   for (const l of lasers) { ctx.beginPath(); ctx.moveTo(l.x1, l.y1); ctx.lineTo(l.x2, l.y2); ctx.stroke(); }
 
-  // Enemies (2.5D)
+  // Enemies
   for (const en of enemies) {
     if (!en.visible) {
       ctx.strokeStyle = 'rgba(192,132,252,0.55)'; ctx.lineWidth = 2;
@@ -1307,7 +1373,7 @@ function loop(now) {
   // Particles
   for (const p of particles) { ctx.fillStyle = p.col; ctx.fillRect(p.x, p.y, 4, 4); }
 
-  // Player (2.5D)
+  // Player
   const sk = SKINS.find(x => x.id === state.skin) || SKINS[0];
   const pCol = era === 'present' ? sk.cP : sk.cF;
   drawBlock25D(player.x, player.y, player.w, player.h, pCol, '#ffffff', '#0f172a', 5);
